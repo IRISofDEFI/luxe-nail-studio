@@ -20,32 +20,32 @@ const InstagramSection = () => {
   };
 
   return (
-    <section className="section-padding bg-background">
+    <section className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 bg-background">
       <div className="container mx-auto">
-        <div className="text-center mb-12">
-          <span className="text-primary font-medium uppercase tracking-widest text-sm">
+        <div className="text-center mb-8 sm:mb-10 md:mb-12">
+          <span className="text-primary font-medium uppercase tracking-widest text-xs sm:text-sm">
             @luxenails
           </span>
-          <h2 className="font-serif text-3xl md:text-5xl font-bold text-foreground mt-3 mb-4">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-2 sm:mt-3 mb-3 sm:mb-4">
             Follow Us on Instagram
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-4 sm:mb-6 text-sm sm:text-base px-2">
             Get inspired daily with our latest nail designs and behind-the-scenes content.
           </p>
-          <Button variant="outline" size="lg" onClick={handleFollowClick}>
-            <Instagram className="w-5 h-5" />
+          <Button variant="outline" size="default" className="h-10 sm:h-11 text-sm sm:text-base" onClick={handleFollowClick}>
+            <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
             Follow @luxenails
           </Button>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
           {instagramPosts.map((post, index) => (
             <a
               key={index}
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="relative group overflow-hidden rounded-xl aspect-square"
+              className="relative group overflow-hidden rounded-lg sm:rounded-xl aspect-square"
             >
               <img
                 src={post.src}
@@ -53,7 +53,7 @@ const InstagramSection = () => {
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/40 transition-colors duration-300 flex items-center justify-center">
-                <Instagram className="w-8 h-8 text-primary-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <Instagram className="w-6 h-6 sm:w-8 sm:h-8 text-primary-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
             </a>
           ))}
