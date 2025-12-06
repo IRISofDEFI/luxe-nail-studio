@@ -1,22 +1,24 @@
 import { Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import portfolio5 from "@/assets/portfolio-5.jpg";
+import portfolio6 from "@/assets/portfolio-6.jpg";
+import portfolio7 from "@/assets/portfolio-7.jpg";
+import portfolio8 from "@/assets/portfolio-8.jpg";
+import portfolio9 from "@/assets/portfolio-9.jpg";
 import portfolio1 from "@/assets/portfolio-1.jpg";
-import portfolio2 from "@/assets/portfolio-2.jpg";
-import portfolio3 from "@/assets/portfolio-3.jpg";
-import portfolio4 from "@/assets/portfolio-4.jpg";
 
 const instagramPosts = [
+  { src: portfolio5, alt: "Instagram post 5" },
+  { src: portfolio6, alt: "Instagram post 6" },
+  { src: portfolio7, alt: "Instagram post 7" },
+  { src: portfolio8, alt: "Instagram post 8" },
   { src: portfolio1, alt: "Instagram post 1" },
-  { src: portfolio2, alt: "Instagram post 2" },
-  { src: portfolio3, alt: "Instagram post 3" },
-  { src: portfolio4, alt: "Instagram post 4" },
-  { src: portfolio1, alt: "Instagram post 5" },
-  { src: portfolio2, alt: "Instagram post 6" },
+  { src: portfolio9, alt: "Instagram post 9" },
 ];
 
 const InstagramSection = () => {
   const handleFollowClick = () => {
-    window.open("https://instagram.com", "_blank");
+    window.open("https://www.tiktok.com/@nailsbydehbie?_r=1&_t=ZS-91zP25qCoGi", "_blank");
   };
 
   return (
@@ -24,17 +26,17 @@ const InstagramSection = () => {
       <div className="container mx-auto">
         <div className="text-center mb-8 sm:mb-10 md:mb-12">
           <span className="text-primary font-medium uppercase tracking-widest text-xs sm:text-sm">
-            @luxenails
+            @nailsbydehbie
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-2 sm:mt-3 mb-3 sm:mb-4">
-            Follow Us on Instagram
+            Follow Us on TikTok
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-4 sm:mb-6 text-sm sm:text-base px-2">
             Get inspired daily with our latest nail designs and behind-the-scenes content.
           </p>
           <Button variant="outline" size="default" className="h-10 sm:h-11 text-sm sm:text-base" onClick={handleFollowClick}>
             <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
-            Follow @luxenails
+            Follow @nailsbydehbie
           </Button>
         </div>
 
@@ -42,7 +44,7 @@ const InstagramSection = () => {
           {instagramPosts.map((post, index) => (
             <a
               key={index}
-              href="https://instagram.com"
+              href="https://www.tiktok.com/@nailsbydehbie?_r=1&_t=ZS-91zP25qCoGi"
               target="_blank"
               rel="noopener noreferrer"
               className="relative group overflow-hidden rounded-lg sm:rounded-xl aspect-square"

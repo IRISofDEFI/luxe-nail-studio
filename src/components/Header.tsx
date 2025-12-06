@@ -19,7 +19,7 @@ const Header = () => {
       <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2">
           <span className="font-serif text-xl sm:text-2xl md:text-3xl font-semibold text-foreground">
-            Luxe<span className="text-primary">Nails</span>
+            NailsBy<span className="text-primary">Dehbie</span>
           </span>
         </a>
 

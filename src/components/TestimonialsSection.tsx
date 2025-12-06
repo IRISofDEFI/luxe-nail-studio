@@ -2,17 +2,17 @@ import { Star, Quote } from "lucide-react";
 
 const testimonials = [
   {
-    name: "Sandra M.",
+    name: "Oshita Margeret",
     text: "I absolutely love my nails! The attention to detail is amazing. Best nail tech in the city!",
     rating: 5,
   },
   {
-    name: "Anita J.",
+    name: "Queen Iris",
     text: "Super gentle, super professional, and my gel nails lasted 4 weeks! Highly recommend.",
     rating: 5,
   },
   {
-    name: "Tolu K.",
+    name: "RoseMary Mattew",
     text: "Her nail art is beautiful. I always get compliments everywhere I go.",
     rating: 5,
   },

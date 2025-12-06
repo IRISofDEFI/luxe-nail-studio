@@ -53,7 +53,7 @@ const LocationSection = () => {
                   </h3>
                   <p className="text-muted-foreground text-sm sm:text-base">
                     123 Beauty Lane, Lekki Phase 1<br />
-                    Lagos, Nigeria
+                    Calabar, Nigeria
                   </p>
                 </div>
               </div>

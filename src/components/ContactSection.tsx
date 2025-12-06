@@ -5,6 +5,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Phone, Mail, MessageCircle, Instagram, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { AiFillTikTok } from "react-icons/ai";
+
+
 
 const ContactSection = () => {
   const { toast } = useToast();
@@ -27,29 +30,30 @@ const ContactSection = () => {
     {
       icon: MessageCircle,
       label: "WhatsApp",
-      value: "+234 800 000 0000",
+      value: "+234 4 902 547 8767",
       href: "https://wa.me/2348000000000",
       color: "bg-[#25D366]",
     },
     {
-      icon: Instagram,
-      label: "Instagram",
-      value: "@luxenails",
-      href: "https://instagram.com/luxenails",
-      color: "bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#F77737]",
-    },
+  icon: AiFillTikTok,
+  label: "TikTok",
+  value: "@nailsbydehbie",
+  href: "https://www.tiktok.com/@nailsbydehbie?_r=1&_t=ZS-91zP25qCoGi",
+  color: "bg-gradient-to-br from-black via-gray-800 to-gray-900",
+},
+
     {
       icon: Phone,
       label: "Phone",
-      value: "+234 800 000 0000",
+      value: "+234 902 547 8767",
       href: "tel:+2348000000000",
       color: "bg-primary",
     },
     {
       icon: Mail,
       label: "Email",
-      value: "hello@luxenails.com",
-      href: "mailto:hello@luxenails.com",
+      value: "blessgeo02@gmail.com",
+      href: "blessgeo02@gmail.com",
       color: "bg-accent",
     },
   ];

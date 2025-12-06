@@ -116,7 +116,7 @@ const BookingSection = () => {
                   <Input
                     id="whatsapp"
                     type="tel"
-                    placeholder="080xxxxxxxx"
+                    placeholder="09025478767"
                     value={formData.whatsapp}
                     onChange={(e) =>
                       setFormData({ ...formData, whatsapp: e.target.value })
