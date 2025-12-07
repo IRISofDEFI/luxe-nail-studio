@@ -1,5 +1,5 @@
 import { Award, Heart, Sparkles, Clock } from "lucide-react";
-import nailTechPortrait from "@/assets/nail-tech-portrait.jpg";
+import nailTechPortrait from "@/assets/nail-tech-protrait.jpg";
 
 const highlights = [
   { icon: Clock, label: "3+ Years Experience" },
