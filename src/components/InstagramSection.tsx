@@ -1,4 +1,5 @@
-import { Instagram } from "lucide-react";
+import { AiFillTikTok } from "react-icons/ai";
+import { studio } from "@/lib/studio";
 import { Button } from "@/components/ui/button";
 import portfolio5 from "@/assets/portfolio-5.jpg";
 import portfolio6 from "@/assets/portfolio-6.jpg";
@@ -8,17 +9,17 @@ import portfolio9 from "@/assets/portfolio-9.jpg";
 import portfolio1 from "@/assets/portfolio-1.jpg";
 
 const instagramPosts = [
-  { src: portfolio5, alt: "Instagram post 5" },
-  { src: portfolio6, alt: "Instagram post 6" },
-  { src: portfolio7, alt: "Instagram post 7" },
-  { src: portfolio8, alt: "Instagram post 8" },
-  { src: portfolio1, alt: "Instagram post 1" },
-  { src: portfolio9, alt: "Instagram post 9" },
+  { src: portfolio5, alt: "Nail set by NailsByDehbie" },
+  { src: portfolio6, alt: "Nail set by NailsByDehbie" },
+  { src: portfolio7, alt: "Nail set by NailsByDehbie" },
+  { src: portfolio8, alt: "Nail set by NailsByDehbie" },
+  { src: portfolio1, alt: "Nail set by NailsByDehbie" },
+  { src: portfolio9, alt: "Nail set by NailsByDehbie" },
 ];
 
 const InstagramSection = () => {
   const handleFollowClick = () => {
-    window.open("https://www.tiktok.com/@nailsbydehbie?_r=1&_t=ZS-91zP25qCoGi", "_blank");
+    window.open(studio.tiktok, "_blank");
   };
 
   return (
@@ -35,7 +36,7 @@ const InstagramSection = () => {
             Get inspired daily with our latest nail designs and behind-the-scenes content.
           </p>
           <Button variant="outline" size="default" className="h-10 sm:h-11 text-sm sm:text-base" onClick={handleFollowClick}>
-            <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
+            <AiFillTikTok className="w-4 h-4 sm:w-5 sm:h-5" />
             Follow @nailsbydehbie
           </Button>
         </div>
@@ -44,7 +45,7 @@ const InstagramSection = () => {
           {instagramPosts.map((post, index) => (
             <a
               key={index}
-              href="https://www.tiktok.com/@nailsbydehbie?_r=1&_t=ZS-91zP25qCoGi"
+              href={studio.tiktok}
               target="_blank"
               rel="noopener noreferrer"
               className="relative group overflow-hidden rounded-lg sm:rounded-xl aspect-square"
@@ -55,7 +56,7 @@ const InstagramSection = () => {
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/40 transition-colors duration-300 flex items-center justify-center">
-                <Instagram className="w-6 h-6 sm:w-8 sm:h-8 text-primary-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <AiFillTikTok className="w-6 h-6 sm:w-8 sm:h-8 text-primary-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
             </a>
           ))}

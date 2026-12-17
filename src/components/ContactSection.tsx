@@ -3,57 +3,51 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Phone, Mail, MessageCircle, Instagram, Send } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Phone, Mail, MessageCircle } from "lucide-react";
+import { studio, whatsapp } from "@/lib/studio";
 import { AiFillTikTok } from "react-icons/ai";
 
 
 
 const ContactSection = () => {
-  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
     message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you as soon as possible.",
-    });
-    setFormData({ name: "", email: "", message: "" });
+    window.open(whatsapp(`Hi, this is ${formData.name}. ${formData.message}`), "_blank", "noopener");
   };
 
   const contactLinks = [
     {
       icon: MessageCircle,
       label: "WhatsApp",
-      value: "+234 4 902 547 8767",
-      href: "https://wa.me/2348000000000",
+      value: studio.phone,
+      href: whatsapp("Hi! I have a question."),
       color: "bg-[#25D366]",
     },
     {
   icon: AiFillTikTok,
   label: "TikTok",
   value: "@nailsbydehbie",
-  href: "https://www.tiktok.com/@nailsbydehbie?_r=1&_t=ZS-91zP25qCoGi",
+  href: studio.tiktok,
   color: "bg-gradient-to-br from-black via-gray-800 to-gray-900",
 },
 
     {
       icon: Phone,
       label: "Phone",
-      value: "+234 902 547 8767",
-      href: "tel:+2348000000000",
+      value: studio.phone,
+      href: `tel:+${studio.phoneIntl}`,
       color: "bg-primary",
     },
     {
       icon: Mail,
       label: "Email",
-      value: "blessgeo02@gmail.com",
-      href: "blessgeo02@gmail.com",
+      value: studio.email,
+      href: `mailto:${studio.email}`,
       color: "bg-accent",
     },
   ];
@@ -126,22 +120,6 @@ const ContactSection = () => {
                 />
               </div>
 
-              <div className="space-y-1.5 sm:space-y-2">
-                <Label htmlFor="contactEmail" className="text-foreground text-sm">
-                  Email
-                </Label>
-                <Input
-                  id="contactEmail"
-                  type="email"
-                  placeholder="your@email.com"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  required
-                  className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-sm sm:text-base"
-                />
-              </div>
 
               <div className="space-y-1.5 sm:space-y-2">
                 <Label htmlFor="contactMessage" className="text-foreground text-sm">
@@ -161,8 +139,8 @@ const ContactSection = () => {
               </div>
 
               <Button type="submit" variant="default" size="lg" className="w-full h-11 sm:h-12 text-sm sm:text-base">
-                <Send className="w-4 h-4 sm:w-5 sm:h-5" />
-                Send Message
+                <MessageCircle className="w-5 h-5" />
+                Send on WhatsApp
               </Button>
             </form>
           </div>

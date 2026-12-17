@@ -1,10 +1,11 @@
 import { MapPin, Clock, Navigation } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { studio } from "@/lib/studio";
 
 const LocationSection = () => {
   const handleGetDirections = () => {
     window.open(
-      "https://www.google.com/maps/search/?api=1&query=Lagos+Nigeria",
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(studio.mapQuery)}`,
       "_blank"
     );
   };
@@ -29,7 +30,7 @@ const LocationSection = () => {
           {/* Map */}
           <div className="rounded-xl sm:rounded-2xl overflow-hidden shadow-card h-[280px] sm:h-[350px] md:h-[400px] lg:h-full lg:min-h-[400px]">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253682.45932537065!2d3.1438721716099853!3d6.548376808498884!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68280c1%3A0xdc9e87a367c3d9cb!2sLagos%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1699999999999!5m2!1sen!2sus"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(studio.mapQuery)}&output=embed`}
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: "280px" }}
@@ -52,8 +53,7 @@ const LocationSection = () => {
                     Studio Address
                   </h3>
                   <p className="text-muted-foreground text-sm sm:text-base">
-                    123 Beauty Lane, Lekki Phase 1<br />
-                    Calabar, Nigeria
+                    {studio.address}
                   </p>
                 </div>
               </div>

@@ -9,7 +9,7 @@ const HeroSection = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/80 to-background" />
       </div>
 
       {/* Content */}
@@ -20,13 +20,8 @@ const HeroSection = () => {
             <span className="block text-primary mt-1 sm:mt-2">Designed for You</span>
           </h1>
           
-          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground mb-3 sm:mb-4 font-medium px-2">
-            Custom Designs • Professional Care • Premium Experience
-          </p>
-          
-          <p className="text-sm sm:text-base md:text-lg text-muted-foreground/80 mb-6 sm:mb-8 max-w-xl mx-auto px-2">
-            Experience the art of beautiful nails with our expert techniques 
-            and personalized service. Every set is a masterpiece.
+          <p className="text-base sm:text-lg md:text-xl text-foreground mb-6 sm:mb-8 max-w-xl mx-auto px-2">
+            Acrylics, gel and hand-painted nail art in Calabar.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0">
@@ -39,12 +34,6 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* Decorative Elements */}
-        <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 animate-float hidden sm:block">
-          <div className="w-6 h-10 border-2 border-primary/50 rounded-full flex justify-center pt-2">
-            <div className="w-1 h-3 bg-primary/50 rounded-full animate-pulse" />
-          </div>
-        </div>
       </div>
     </section>
   );

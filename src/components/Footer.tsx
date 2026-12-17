@@ -1,5 +1,6 @@
-import { Instagram, MessageCircle, Phone, Mail, MapPin } from "lucide-react";
-import { AiFillTikTok } from "react-icons/ai"; // REAL TikTok icon from react-icons
+import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
+import { AiFillTikTok } from "react-icons/ai";
+import { studio, whatsapp } from "@/lib/studio";
 
 const quickLinks = [
   { label: "Services", href: "#services" },
@@ -14,11 +15,10 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-    { icon: MessageCircle, href: "https://wa.me/2348000000000", label: "WhatsApp" },
-    { icon: Phone, href: "tel:+2348000000000", label: "Phone" },
-    { icon: Mail, href: "mailto:nailsbydehbie@gmail.com", label: "Email" },
-    { icon: AiFillTikTok, href: "https://tiktok.com/@yourhandle", label: "TikTok" }, // working TikTok icon
+    { icon: MessageCircle, href: whatsapp("Hi! I have a question."), label: "WhatsApp" },
+    { icon: Phone, href: `tel:+${studio.phoneIntl}`, label: "Phone" },
+    { icon: Mail, href: `mailto:${studio.email}`, label: "Email" },
+    { icon: AiFillTikTok, href: studio.tiktok, label: "TikTok" },
   ];
 
   return (
@@ -37,7 +37,7 @@ const Footer = () => {
             </p>
             <div className="flex items-start sm:items-center gap-2 text-primary-foreground/70 text-sm sm:text-base">
               <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-primary flex-shrink-0 mt-0.5 sm:mt-0" />
-              <span>Marian by old ikang,  God's grace school, Calabar</span>
+              <span>{studio.address}</span>
             </div>
           </div>
 

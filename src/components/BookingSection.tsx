@@ -9,8 +9,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Calendar, Clock, MessageCircle } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { MessageCircle } from "lucide-react";
+import { parseDay, timesFor, toDay, whatsapp } from "@/lib/studio";
 
 const services = [
   "Acrylic Nails",
@@ -21,37 +21,40 @@ const services = [
 ];
 
 const BookingSection = () => {
-  const { toast } = useToast();
+  const [status, setStatus] = useState<{ error: boolean; text: string } | null>(null);
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
-    whatsapp: "",
     service: "",
     date: "",
     time: "",
   });
 
+  const times = timesFor(formData.date);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Booking Request Sent!",
-      description: "We'll confirm your appointment shortly via WhatsApp.",
+    if (!formData.service || !formData.time) {
+      setStatus({ error: true, text: "Choose a service and a time, then try again." });
+      return;
+    }
+    const day = parseDay(formData.date).toLocaleDateString("en-GB", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
     });
-    setFormData({
-      fullName: "",
-      phone: "",
-      whatsapp: "",
-      service: "",
-      date: "",
-      time: "",
+    const message = [
+      "Hi! I'd like to book an appointment.",
+      `Name: ${formData.fullName}`,
+      `Phone: ${formData.phone}`,
+      `Service: ${formData.service}`,
+      `When: ${day}, ${formData.time}`,
+    ].join("\n");
+    window.open(whatsapp(message), "_blank", "noopener");
+    setStatus({
+      error: false,
+      text: "Press send in WhatsApp to finish. Your appointment is booked once we reply to confirm it.",
     });
-  };
-
-  const handleWhatsAppBook = () => {
-    const message = encodeURIComponent(
-      "Hi! I'd like to book a nail appointment. Please let me know your available slots."
-    );
-    window.open(`https://wa.me/2348000000000?text=${message}`, "_blank");
   };
 
   return (
@@ -65,8 +68,7 @@ const BookingSection = () => {
             Schedule Your Appointment
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base px-2">
-            Ready to get gorgeous nails? Fill out the form below or message us 
-            directly on WhatsApp for quick booking.
+            Pick a service and time. We confirm every booking on WhatsApp.
           </p>
         </div>
 
@@ -86,7 +88,7 @@ const BookingSection = () => {
                       setFormData({ ...formData, fullName: e.target.value })
                     }
                     required
-                    className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-sm sm:text-base"
+                    className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-base"
                   />
                 </div>
 
@@ -103,29 +105,12 @@ const BookingSection = () => {
                       setFormData({ ...formData, phone: e.target.value })
                     }
                     required
-                    className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-sm sm:text-base"
+                    className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-base"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                <div className="space-y-1.5 sm:space-y-2">
-                  <Label htmlFor="whatsapp" className="text-foreground text-sm">
-                    WhatsApp Number
-                  </Label>
-                  <Input
-                    id="whatsapp"
-                    type="tel"
-                    placeholder="09025478767"
-                    value={formData.whatsapp}
-                    onChange={(e) =>
-                      setFormData({ ...formData, whatsapp: e.target.value })
-                    }
-                    required
-                    className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-sm sm:text-base"
-                  />
-                </div>
-
+              <div>
                 <div className="space-y-1.5 sm:space-y-2">
                   <Label htmlFor="service" className="text-foreground text-sm">
                     Service Type
@@ -136,7 +121,7 @@ const BookingSection = () => {
                       setFormData({ ...formData, service: value })
                     }
                   >
-                    <SelectTrigger className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-sm sm:text-base">
+                    <SelectTrigger id="service" className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-sm sm:text-base">
                       <SelectValue placeholder="Select a service" />
                     </SelectTrigger>
                     <SelectContent>
@@ -155,55 +140,69 @@ const BookingSection = () => {
                   <Label htmlFor="date" className="text-foreground text-sm">
                     Preferred Date
                   </Label>
-                  <div className="relative">
-                    <Input
-                      id="date"
-                      type="date"
-                      value={formData.date}
-                      onChange={(e) =>
-                        setFormData({ ...formData, date: e.target.value })
-                      }
-                      required
-                      className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-sm sm:text-base"
-                    />
-                    <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground pointer-events-none" />
-                  </div>
+                  <Input
+                    id="date"
+                    type="date"
+                    min={toDay(new Date())}
+                    value={formData.date}
+                    onChange={(e) =>
+                      setFormData({ ...formData, date: e.target.value, time: "" })
+                    }
+                    required
+                    className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-base"
+                  />
                 </div>
 
                 <div className="space-y-1.5 sm:space-y-2">
                   <Label htmlFor="time" className="text-foreground text-sm">
                     Preferred Time
                   </Label>
-                  <div className="relative">
-                    <Input
-                      id="time"
-                      type="time"
-                      value={formData.time}
-                      onChange={(e) =>
-                        setFormData({ ...formData, time: e.target.value })
-                      }
-                      required
-                      className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-sm sm:text-base"
-                    />
-                    <Clock className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground pointer-events-none" />
-                  </div>
+                  <Select
+                    value={formData.time}
+                    onValueChange={(value) => setFormData({ ...formData, time: value })}
+                    disabled={times.length === 0}
+                  >
+                    <SelectTrigger id="time" className="rounded-lg sm:rounded-xl border-border bg-background h-10 sm:h-11 text-base">
+                      <SelectValue placeholder={formData.date ? "Select a time" : "Pick a date first"} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {times.map((time) => (
+                        <SelectItem key={time} value={time} className="text-base">
+                          {time}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {formData.date && times.length === 0 && (
+                    <p className="text-sm text-muted-foreground">
+                      No open times that day. Pick another, or{" "}
+                      <a
+                        className="underline"
+                        href={whatsapp("Hi! Could I get an appointment outside your usual hours?")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        ask on WhatsApp
+                      </a>
+                      .
+                    </p>
+                  )}
                 </div>
               </div>
 
               <div className="flex flex-col gap-3 sm:gap-4 pt-2 sm:pt-4">
-                <Button type="submit" variant="default" size="lg" className="w-full h-11 sm:h-12 text-sm sm:text-base">
-                  Book Now
-                </Button>
-                <Button
-                  type="button"
-                  variant="whatsapp"
-                  size="lg"
-                  className="w-full h-11 sm:h-12 text-sm sm:text-base"
-                  onClick={handleWhatsAppBook}
-                >
-                  <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+                <Button type="submit" variant="whatsapp" size="lg" className="w-full h-12 text-base">
+                  <MessageCircle className="w-5 h-5" />
                   Book on WhatsApp
                 </Button>
+                {status && (
+                  <p
+                    role={status.error ? "alert" : "status"}
+                    className={`text-center text-sm sm:text-base ${status.error ? "text-destructive" : "text-foreground"}`}
+                  >
+                    {status.text}
+                  </p>
+                )}
               </div>
             </form>
           </div>
