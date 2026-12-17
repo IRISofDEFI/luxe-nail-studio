@@ -1,102 +1,73 @@
-import { MessageCircle, Phone, Mail, MapPin } from "lucide-react";
-import { AiFillTikTok } from "react-icons/ai";
-import { studio, whatsapp } from "@/lib/studio";
+import { Link } from "react-router-dom";
+import { whatsapp, type Content, type Day } from "@/lib/content";
+import { dayNames, formatTime, weekOrder } from "@/lib/time";
 
-const quickLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "Book Now", href: "#booking" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
-];
+const label = (d: Day) => (d.on ? `${formatTime(d.open)} to ${formatTime(d.close)}` : "Closed");
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  const socialLinks = [
-    { icon: MessageCircle, href: whatsapp("Hi! I have a question."), label: "WhatsApp" },
-    { icon: Phone, href: `tel:+${studio.phoneIntl}`, label: "Phone" },
-    { icon: Mail, href: `mailto:${studio.email}`, label: "Email" },
-    { icon: AiFillTikTok, href: studio.tiktok, label: "TikTok" },
-  ];
-
+const Hours = ({ hours }: { hours: Day[] }) => {
+  const same = hours.every((d) => label(d) === label(hours[0]));
+  if (same) return <p>{hours[0].on ? `Open every day, ${label(hours[0])}` : "Closed for now"}</p>;
   return (
-    <footer className="bg-foreground text-primary-foreground">
-      <div className="container mx-auto px-4 sm:px-6 py-10 sm:py-12 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
-          
-          {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-2">
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">
-              NailsBy<span className="text-primary">Dehbie</span>
-            </h3>
-            <p className="text-primary-foreground/70 max-w-md mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
-              Premium nail artistry and care for the modern woman. We create 
-              beautiful, healthy nails that make you feel confident and uniquely beautiful.
-            </p>
-            <div className="flex items-start sm:items-center gap-2 text-primary-foreground/70 text-sm sm:text-base">
-              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-primary flex-shrink-0 mt-0.5 sm:mt-0" />
-              <span>{studio.address}</span>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-serif text-lg sm:text-xl font-semibold mb-4 sm:mb-5">
-              Quick Links
-            </h4>
-            <ul className="space-y-2 sm:space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-primary-foreground/70 hover:text-primary transition-colors duration-300 text-sm sm:text-base"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Social */}
-          <div>
-            <h4 className="font-serif text-lg sm:text-xl font-semibold mb-4 sm:mb-5">
-              Follow Us
-            </h4>
-            <div className="flex gap-2 sm:gap-3">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-primary-foreground/10 hover:bg-primary flex items-center justify-center transition-colors duration-300"
-                  aria-label={link.label}
-                >
-                  <link.icon className="w-5 h-5 sm:w-6 sm:h-6" />
-                </a>
-              ))}
-            </div>
-          </div>
-
+    <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+      {weekOrder.map((i) => (
+        <div key={i} className="contents">
+          <dt>{dayNames[i]}</dt>
+          <dd>{label(hours[i])}</dd>
         </div>
+      ))}
+    </dl>
+  );
+};
 
-        {/* Divider */}
-        <div className="border-t border-primary-foreground/10 mt-8 sm:mt-10 md:mt-12 pt-6 sm:pt-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-            <p className="text-primary-foreground/50 text-xs sm:text-sm text-center sm:text-left">
-              © {currentYear} NailsByDehbie. All rights reserved.
-            </p>
-            <p className="text-primary-foreground/50 text-xs sm:text-sm text-center sm:text-right">
-              Designed with ♥ for beauty lovers
-            </p>
-          </div>
+const link =
+  "flex min-h-11 w-fit items-center font-semibold underline decoration-pink decoration-2 underline-offset-4 hover:text-pink";
+
+export const Footer = ({ content }: { content: Content }) => {
+  const tiktok = content.tiktok.replace(/^@/, "");
+  return (
+    <footer className="bg-wine-deep px-4 py-14 text-lg text-white sm:px-8">
+      <div className="grid gap-10 md:grid-cols-3">
+        <div className="space-y-3">
+          <p className="text-3xl font-extrabold tracking-tight">NailsByDehbie</p>
+          <Hours hours={content.hours} />
         </div>
+        <div>
+          <a className={link} href={whatsapp(content.phone, "Hi Dehbie! I have a question.")} target="_blank" rel="noreferrer">
+            WhatsApp {content.phone}
+          </a>
+          <a className={link} href={`tel:${content.phone.replace(/[^\d+]/g, "")}`}>
+            Call the studio
+          </a>
+          {content.email && (
+            <a className={link} href={`mailto:${content.email}`}>
+              {content.email}
+            </a>
+          )}
+        </div>
+        <div>
+          {content.address && (
+            <a
+              className={link}
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content.address)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {content.address}
+            </a>
+          )}
+          {tiktok && (
+            <a className={link} href={`https://www.tiktok.com/@${tiktok}`} target="_blank" rel="noreferrer">
+              TikTok @{tiktok}
+            </a>
+          )}
+        </div>
+      </div>
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 text-base text-pink-soft">
+        <p>© {new Date().getFullYear()} NailsByDehbie</p>
+        <Link to="/admin" className="flex min-h-11 items-center hover:underline">
+          Studio login
+        </Link>
       </div>
     </footer>
   );
 };
-
-export default Footer;
